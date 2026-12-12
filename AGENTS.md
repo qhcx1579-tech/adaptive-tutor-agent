@@ -17,6 +17,7 @@
 
 ## 记录与资料审计
 
+- 用户提供新的课堂录音总结、考情资料或补充笔记时，自动将其原样保存到默认扫描范围内的 `学习资料/课堂笔记/课堂录音总结/`，保留原文及待核验标注，禁止编造未提供的信息。读取归档文件后用 `record_material_review` 登记核对证据。当前课程配有复习计划时，按现有规则同步补充资料链接和知识点关联。
 - 仅按实际证据调用 `record_attempts`。使用稳定 `attempt_id`、当前 `teaching_id`、实际日期、知识点及具体作答证据。区分 `explained`、`assisted_correct`、`independent_correct` 和 `incorrect`。学生独立答错才传 `independent=true`。
 - 用 `audit_materials` 核对文件、哈希、链接与覆盖。实际阅读的当前文件版本用 `record_material_review` 登记证据。核实且完成关联的资料为 `Ready`，有疑点的为 `NeedsReview`。资料核对本身不生成作答证据。
 - 实际引用、讲解或独立练习后用 `record_material_usage` 分别记录 `cited_in_lesson`、`taught` 或 `independent_practiced`。题册题传 `question_id`，独立练习证据用实际 `attempt_id` 关联。
