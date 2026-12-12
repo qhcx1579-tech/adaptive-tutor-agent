@@ -10,7 +10,7 @@
 
 ## 四步开始
 
-1. **下载或克隆。** GitHub 源码版使用 Windows Python 3.12+，需可运行 `python -m pip`。首次安装需要联网下载依赖。维护者若提供 Windows x64 绿色包，请从 Releases 下载并解压。绿色包须同时包含匹配的 `runtime/python/` 和 `project_memory/.deps/`，可离线初始化。两者采用同一入口。
+1. **下载或克隆。** Windows x64 绿色包完整解压后即可离线初始化，依赖预装在 `runtime/python/Lib/site-packages/`。GitHub 源码版需要 Windows Python 3.12+ 和可用的 `python -m pip`，首次安装需要联网。
 2. **放入自己的资料。** 在根目录新建 `学习资料/`。可将题目照片、录音整理稿、课件和讲义分别放到 `题目/`、`课堂笔记/`、`课件/`、`讲义/` 子目录。资料也可先放在资料目录根部，再让 Codex 按冷启动提示词整理。
 3. **初始化。** 在项目根目录运行 `.\setup.ps1`。若命令行有多个 Python，用 `.\setup.ps1 -PythonPath (Get-Command python.exe).Source` 或传入已安装解释器的实际路径。成功时会输出 `status: ready`、MCP 工具名称、技能版本和进度 revision。未建个人课程时，初始化使用示例配置与三个空白知识点。
 4. **重启 Codex 并打开项目。** 若客户端询问，信任这个从已核实来源下载的项目。发送下方冷启动提示词。课程文件生成后，Codex 会重新运行初始化并核对审计状态。MCP 工具出现在列表后发送「开始学习」，或用「继续上次学习」恢复保存的题和卡点。
@@ -23,6 +23,7 @@
 
 - `knowledge_file` 对应一个 JSON 数组，每项包含 `id`、`name`、`prerequisites` 和 `reference`。例如 `{"id":"topic_core","name":"核心方法","prerequisites":["topic_basics"],"reference":"02"}`。`null` 使用内置示例。题册用 `### 02 题目标题`。知识点 `reference`、复习计划与素材链接使用相同题号，题号至少两位。无题册的课程可将 `book_file` 设为 `null`。
 - 技能从 `学习资料/教学技能/<skill-name>/` 或 `skills/<skill-name>/` 初始化。已有技能压缩包时可通过项目相对路径配置 `base_skill_archive`。自定义技能应从示例继承续课、证据和复测规则，修改技能名及校验器以匹配课程。初始技能和后续候选均以哈希快照保存。
-- 源码版的首次安装按 `project_memory/requirements.txt` 安装本地依赖。`runtime/` 和本机依赖由 `.gitignore` 排除。生成绿色包时应从干净源码打包，另随包放入同一架构的嵌入式运行时及依赖。第三方授权文件随对应运行时和依赖分发。
+- 默认优先使用内置 Python。若无法加载 MCP 或 tomlkit，初始化会停止。请重新完整解压绿色包，检查 `runtime/python/python312._pth` 中的 `..\..` 和 `Lib\site-packages`，或用 `-PythonPath` 明确指定外部 Python。
+- 无内置运行时的源码版按 `project_memory/requirements.txt` 将依赖安装到 `project_memory/.deps-<解释器及架构>/`。`runtime/` 和本机依赖均由 `.gitignore` 排除。发布时仅打包干净源码、同架构的嵌入式运行时、预装依赖和相应授权文件。
 - `.\setup.ps1 -ExportTo <尚不存在的目录>` 用于个人跨机迁移，会复制当前课程资料、数据库及技能版本。迁移包包含个人数据，请私下保管。公开模板的源码可从干净副本提交。
 - 运行单元测试：`python -B -X utf8 -m unittest discover -s project_memory/tests`。绿色包环境可把命令开头的 `python` 替换为 `.\runtime\python\python.exe`。
