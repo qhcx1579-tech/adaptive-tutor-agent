@@ -1,0 +1,12 @@
+{
+  "course_id": "example",
+  "course_name": "示例课程",
+  "materials_dir": "学习资料",
+  "book_file": null,
+  "plan_file": null,
+  "database_file": "学习数据/进度.sqlite3",
+  "skill_name": "example-tutor",
+  "base_skill_archive": null,
+  "knowledge_file": null,
+  "default_presentation_prefs": {}
+}

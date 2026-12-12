@@ -1,0 +1,30 @@
+# 本地课程与资料
+学习数据/
+学习资料/
+技能备份/
+/course.json
+/course_knowledge.json
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.[pP][dD][fF]
+*.[pP][pP][tT][xX]
+*.[dD][oO][cC][xX]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+
+# 本机配置、依赖与构建产物
+/.codex/config.toml
+/.codex/.project-memory-*
+/runtime/
+/project_memory/.deps/
+/project_memory/.deps-*/
+/project_memory/.tmp/
+/project_memory/.test-temp/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
